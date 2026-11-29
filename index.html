@@ -128,7 +128,7 @@ footer{margin-top:28px;color:var(--muted);font-size:14px;text-align:center}
     <p class="lead">ست أدوات تبنين بها جلساتك وبرنامجك ومحتواك. المهم عندك أساسيات التدريب وفهم توظيفها في محتوى برنامجك. كل أداة فيها شرح وتمرين.</p>
   </header>
   <div class="prog" aria-label="تقدمك"><div class="bar"><i id="barFill"></i></div><b id="barTxt">0 / 6</b></div>
-  <div class="box" id="audioBox"><h3>صوتيات المحاضرة</h3><p class="vid">اضغطي «تشغيل» وانتظري قليلاً حتى يُحمَّل الصوت.</p><div id="audioList"></div></div>
+  <div class="box" id="audioBox"><h3>مقدمة المتابعة</h3><p class="vid">اضغطي «تشغيل» وانتظري قليلاً حتى يُحمَّل الصوت.</p><div id="audioList"></div></div>
   <ul class="list" id="toolList"></ul>
   <p class="msg" style="margin-top:20px;text-align:center">المحتوى مسؤوليتك، والنجاح مسؤوليتك. اجتهدي واعملي لتحققي أهدافك.</p>
 </section>
@@ -209,25 +209,26 @@ function renderHome(){
   document.querySelectorAll("button.card[data-l]").forEach(b=>b.onclick=()=>{location.hash="l"+b.dataset.l});
 }
 const AUDIOS=[
- {f:"v_2m34_grow.ogg",t:"صوتية 1",d:"2:34"},
- {f:"v_1m59_a.ogg",t:"صوتية 2",d:"1:59"},
- {f:"v_3m20_rule.ogg",t:"أهم قاعدة في التدريب والكوتشينغ",d:"3:20"},
- {f:"v_4m21_session.ogg",t:"تقنية إعداد الجلسة",d:"4:21"}];
-function renderAudio(){
-  const box=$("audioList");if(!box||box.dataset.r)return;box.dataset.r=1;
-  box.innerHTML=AUDIOS.map((a,i)=>`<div class="au"><b>${a.t} <span class="st">(${a.d})</span></b><button type="button" data-i="${i}">▶ تشغيل</button><span class="st" id="as${i}"></span></div>`).join("");
+ {f:"v_3m20_rule.ogg",t:"أهم قاعدة في التدريب والكوتشينغ",d:"3:20",w:"intro"},
+ {f:"v_4m21_session.ogg",t:"تقنية إعداد الجلسة",d:"4:21",w:"intro"},
+ {f:"v_2m34_grow.ogg",t:"شرح نموذج GROW",d:"2:34",w:"grow"},
+ {f:"v_1m59_a.ogg",t:"شرح التصور الذهني",d:"1:59",w:"visualization"}];
+function mountAudio(box,list){
+  if(!box)return;
+  box.innerHTML=list.map((a,i)=>`<div class="au"><b>${a.t} <span class="st">(${a.d})</span></b><button type="button" data-i="${i}">▶ تشغيل</button><span class="st"></span></div>`).join("");
   box.querySelectorAll("button").forEach(b=>b.onclick=async()=>{
-    const i=b.dataset.i,a=AUDIOS[i],st=$("as"+i);
+    const a=list[b.dataset.i],st=b.nextElementSibling;
     b.disabled=true;st.textContent="جاري التحميل...";
     try{
       const t=await (await fetch(HOOK+"?a="+encodeURIComponent(a.f))).text();
       if(t==="nf"||t.length<100)throw 0;
       const bin=atob(t),u=new Uint8Array(bin.length);for(let k=0;k<bin.length;k++)u[k]=bin.charCodeAt(k);
       const el=document.createElement("audio");el.controls=true;el.src=URL.createObjectURL(new Blob([u],{type:"audio/ogg"}));
-      b.replaceWith(el);st.textContent="";el.play().catch(()=>{});
+      st.remove();b.replaceWith(el);el.play().catch(()=>{});
     }catch(e){st.textContent="تعذّر التحميل، أعيدي المحاولة.";b.disabled=false}
   });
 }
+function renderAudio(){mountAudio($("audioList"),AUDIOS.filter(a=>a.w==="intro"))}
 function renderLec1(){
   renderAudio();
   const c=TOOLS.filter(t=>S.done[t.id]).length;
@@ -250,7 +251,7 @@ function renderTool(t){
    <p class="hint" style="margin-bottom:14px">${t.short}</p>
    <div class="box"><h3>الهدف</h3><p>${t.goal}</p></div>
    <div class="box"><h3>الفائدة</h3><p>${t.benefit}</p></div>
-   ${how}${vid}
+   ${how}${vid}${AUDIOS.some(a=>a.w===t.id)?'<div class="box"><h3>الشرح الصوتي</h3><div id="toolAudio"></div></div>':""}
    <form class="ex" id="form" novalidate>
      <h3>${t.ex.title}</h3><p class="hint">${t.ex.hint} كل الحقول مطلوبة.</p>
      <div class="who">
@@ -266,6 +267,7 @@ function renderTool(t){
      ${prev?`<button class="btn alt" data-go="t-${prev.id}">← ${prev.title}</button>`:"<span></span>"}
      ${next?`<button class="btn alt" data-go="t-${next.id}">${next.title} →</button>`:"<span></span>"}
    </div>`;
+  mountAudio($("toolAudio"),AUDIOS.filter(a=>a.w===t.id));
   $("back").onclick=()=>{location.hash="l1"};
   document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{location.hash=b.dataset.go});
   document.querySelectorAll("textarea").forEach(a=>a.oninput=()=>{S.ans[a.dataset.k]=a.value;save()});
