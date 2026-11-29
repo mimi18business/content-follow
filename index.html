@@ -214,11 +214,12 @@ const AUDIOS=[
  {f:"v_3m20_rule.ogg",t:"أهم قاعدة في التدريب والكوتشينغ",d:"3:20",w:"intro"},
  {f:"v_4m21_session.ogg",t:"تقنية إعداد الجلسة",d:"4:21",w:"intro"},
  {f:"v_2m34_grow.ogg",t:"شرح نموذج GROW",d:"2:34",w:"grow"},
- {f:"v_1m59_a.ogg",t:"شرح التصور الذهني",d:"1:59",w:"visualization"}];
+ {f:"v_1m59_a.ogg",t:"شرح التصور الذهني",d:"1:59",w:"visualization"},
+ {src:"identity.m4a",t:"استراتيجية بناء هوية ذاتية",d:"0:54",w:"grow"}];
 function mountAudio(box,list){
   if(!box)return;
-  box.innerHTML=list.map((a,i)=>`<div class="au"><b>${a.t} <span class="st">(${a.d})</span></b><button type="button" data-i="${i}">▶ تشغيل</button><span class="st"></span></div>`).join("");
-  box.querySelectorAll("button").forEach(b=>b.onclick=async()=>{
+  box.innerHTML=list.map((a,i)=>`<div class="au"><b>${a.t} <span class="st">(${a.d})</span></b>${a.src?`<audio controls preload="none" src="${a.src}"></audio>`:`<button type="button" data-i="${i}">▶ تشغيل</button><span class="st"></span>`}</div>`).join("");
+  box.querySelectorAll("button[data-i]").forEach(b=>b.onclick=async()=>{
     const a=list[b.dataset.i],st=b.nextElementSibling;
     b.disabled=true;st.textContent="جاري التحميل...";
     try{
