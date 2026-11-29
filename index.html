@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>متابعة برنامج الكوتشينغ وصناعة المحتوى</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Reem+Kufi:wght@600;700&display=swap">
+<style>
+/* Layout: home = hero + 6 lecture cards (1 open, 5 locked) + coach block; lecture 1 = tool grid; tool = guide + exercise form. Palette: plum, rose, gold on blush (same family as the academy's other follow-up sites). */
+:root{
+  --bg:#fdf6f6; --surface:#ffffff; --fg:#2d1236; --muted:#6f5a74;
+  --plum:#7d2150; --plum-deep:#2d1236; --rose:#d4568f; --gold:#c9a35a; --line:#ead9de; --soft:#f8e9ee; --ok:#2f7d55; --bad:#b3261e;
+  --display:'Reem Kufi','Tajawal',sans-serif; --body:'Tajawal','Segoe UI',Tahoma,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#1a0c20; --surface:#271233; --fg:#f7ecf1; --muted:#bba5c2; --plum:#e58bb5; --plum-deep:#120618; --rose:#e58bb5; --gold:#d9b66e; --line:#43284f; --soft:#331a41; --ok:#6fcf9a; --bad:#ff8a80; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1a0c20; --surface:#271233; --fg:#f7ecf1; --muted:#bba5c2; --plum:#e58bb5; --plum-deep:#120618; --rose:#e58bb5; --gold:#d9b66e; --line:#43284f; --soft:#331a41; --ok:#6fcf9a; --bad:#ff8a80; color-scheme:dark}
+*{box-sizing:border-box}
+html{direction:rtl}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.75;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-bottom:56px;-webkit-text-size-adjust:100%}
+.wrap{max-width:820px;margin-inline:auto}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;line-height:1.35}
+p{margin:0}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hidden{display:none!important}
+.hero{padding-block:40px 20px;display:grid;gap:12px}
+.tag{justify-self:start;background:var(--plum);color:#fff;border-radius:999px;padding:4px 16px;font-weight:700;font-size:14px}
+:root[data-theme="dark"] .tag{color:var(--plum-deep)}
+.hero h1{font-size:clamp(30px,6.5vw,52px);color:var(--plum)}
+.hero .lead{font-size:18px;color:var(--muted);max-width:58ch}
+.sec-head{margin:34px 0 14px;display:grid;gap:4px}
+.sec-head h2{font-size:clamp(22px,4.5vw,30px);color:var(--plum)}
+.sec-head p{color:var(--muted)}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.card{display:flex;gap:14px;align-items:flex-start;width:100%;text-align:right;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px}
+button.card{cursor:pointer}
+button.card:hover{border-color:var(--plum)}
+.card.locked{opacity:.72;background:var(--soft)}
+.no{flex:none;width:44px;height:44px;border-radius:12px;background:var(--plum);color:#fff;display:grid;place-items:center;font-weight:800;font-variant-numeric:tabular-nums}
+:root[data-theme="dark"] .no{color:var(--plum-deep)}
+.card.locked .no{background:var(--muted)}
+.card.done .no{background:var(--ok)}
+.card h3{font-size:19px}
+.card p{color:var(--muted);font-size:15px;line-height:1.6}
+.when{font-size:14px;color:var(--rose);font-weight:700;margin-top:2px}
+.state{display:inline-block;font-size:13px;font-weight:700;margin-top:4px}
+.state.ok{color:var(--ok)}
+.back{background:none;border:0;color:var(--plum);font-weight:700;padding:18px 0 4px;cursor:pointer}
+.prog{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:12px 0 18px}
+.bar{flex:1;height:10px;background:var(--soft);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--plum);border-radius:99px;transition:width .3s}
+.prog b{font-variant-numeric:tabular-nums}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 12px}
+.box h3{margin:0 0 4px;font-size:16px;color:var(--gold)}
+.box ol{margin:0;padding-inline-start:22px}
+.box li{margin:4px 0}
+.vid{color:var(--muted);font-size:15px;margin:0 0 12px}
+.ex{border:2px solid var(--plum);border-radius:18px;padding:18px;margin:20px 0;background:var(--surface)}
+.ex h3{font-size:22px;color:var(--plum)}
+.hint{color:var(--muted);font-size:15px;margin:2px 0 6px}
+label.f{display:block;font-weight:700;margin:14px 0 6px}
+input.in,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+textarea{min-height:92px;resize:vertical}
+input.in:focus,textarea:focus{border-color:var(--plum)}
+input.ltr{direction:ltr;text-align:left}
+.bad{border-color:var(--bad)!important}
+.err{color:var(--bad);font-size:14px;margin-top:4px;min-height:0}
+.quad{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:620px){.quad{grid-template-columns:1fr 1fr}}
+.who{display:grid;gap:0;grid-template-columns:1fr}
+@media(min-width:620px){.who{grid-template-columns:1fr 1fr 1fr;gap:12px}}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.btn{border:0;border-radius:12px;padding:12px 20px;font-weight:800;cursor:pointer;background:var(--plum);color:#fff}
+:root[data-theme="dark"] .btn{color:var(--plum-deep)}
+.btn.alt{background:var(--soft);color:var(--plum)}
+.btn[disabled]{opacity:.6;cursor:wait}
+.msg{font-size:15px;color:var(--muted)}
+.msg.ok{color:var(--ok);font-weight:700}
+.msg.bad{color:var(--bad);font-weight:700}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:24px}
+.coach{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;margin-top:40px;display:grid;gap:12px;color:#2d1236}
+.coach h2{font-size:26px;color:#7d2150}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills span{background:#f8e9ee;color:#7d2150;border-radius:999px;padding:3px 14px;font-weight:700;font-size:14px}
+.coach p{color:#4a3350}
+footer{margin-top:28px;color:var(--muted);font-size:14px;text-align:center}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<section id="home">
+  <header class="hero">
+    <span class="tag">أكاديمية دنيا للتدريب</span>
+    <h1>متابعة برنامج الكوتشينغ وصناعة المحتوى</h1>
+    <p class="lead">هنا تطبّقين بعد كل محاضرة ما تعلمتِه. تقرأين الشرح، وتكتبين إجابتك في التمرين، وترسلينها لنا لنتابع معك.</p>
+  </header>
+  <div class="sec-head"><h2>المحاضرات</h2><p>6 محاضرات، الاثنين والأربعاء الساعة 10:00 صباحا. تُفتح كل محاضرة عندما يحين وقتها.</p></div>
+  <ul class="list" id="lectures"></ul>
+
+  <section class="coach" aria-labelledby="coachH">
+    <h2 id="coachH">الكوتش دنيا</h2>
+    <div class="pills"><span>لايف كوتش</span><span>الوعي وإدارة الأعمال</span><span>أول أكاديمية للنساء فقط في الجزائر</span></div>
+    <p>أرافقكِ في رحلتك نحو الوعي الذاتي والتشافي والتحرر الداخلي، لتستعيدي توازنك وتفهمي ذاتك وتبني حياة منسجمة وواضحة، فالوعي هو البوصلة الحقيقية لحياة ومشاريع ناجحة ومستقرة.</p>
+    <p>على مدار سنوات من العمل طوّرتُ منهجاً يجمع بين العلم والخبرة والتجربة، ويصل المعرفة بالتطبيق العملي عبر تفاعل عميق وممارسة واعية، في مساحة آمنة تحتضن المرأة في نموّها الشخصي والمهني.</p>
+  </section>
+  <footer>أكاديمية دنيا للتدريب</footer>
+</section>
+
+<section id="lec1" class="hidden">
+  <button class="back" id="backHome">← كل المحاضرات</button>
+  <header class="hero" style="padding-block:8px 8px">
+    <h1>المحاضرة 1: أدوات الكوتشينغ</h1>
+    <p class="lead">ست أدوات تبنين بها جلساتك وبرنامجك ومحتواك. المهم عندك أساسيات التدريب وفهم توظيفها في محتوى برنامجك. كل أداة فيها شرح وتمرين.</p>
+  </header>
+  <div class="prog" aria-label="تقدمك"><div class="bar"><i id="barFill"></i></div><b id="barTxt">0 / 6</b></div>
+  <ul class="list" id="toolList"></ul>
+  <p class="msg" style="margin-top:20px;text-align:center">المحتوى مسؤوليتك، والنجاح مسؤوليتك. اجتهدي واعملي لتحققي أهدافك.</p>
+</section>
+
+<section id="toolView" class="hidden"></section>
+
+</div>
+
+<script>
+const HOOK="https://script.google.com/macros/s/AKfycbwdeSBKW452cr3hn_cD7sR6ChkyKFhZPNu5gJNcpJtMgI0FYXRC_QcSRXjT72zPo0X3/exec";
+const OPEN=[1];
+const LECTURES=[
+ {n:1,title:"أدوات الكوتشينغ",when:"الاثنين 7 ديسمبر 2026 · 10:00"},
+ {n:2,title:"المحاضرة 2",when:"الأربعاء 9 ديسمبر 2026 · 10:00"},
+ {n:3,title:"المحاضرة 3",when:"الاثنين 14 ديسمبر 2026 · 10:00"},
+ {n:4,title:"المحاضرة 4",when:"الأربعاء 16 ديسمبر 2026 · 10:00"},
+ {n:5,title:"المحاضرة 5",when:"الاثنين 4 جانفي 2027 · 10:00"},
+ {n:6,title:"المحاضرة 6",when:"الأربعاء 6 جانفي 2027 · 10:00"}
+];
+const TOOLS=[
+{id:"grow",n:1,title:"نموذج GROW",short:"هيكلة الجلسة التدريبية في أربع خطوات",
+ goal:"يساعد المدربة على هيكلة الجلسة عبر تحديد: الهدف (Goal)، الوضع الحالي (Reality)، الخيارات (Options)، والإرادة (Will) عند المتدربة.",
+ benefit:"يبني قاعدة واضحة ومرتبة للتوجيه واتخاذ القرارات.",
+ video:"فيديو الشرح في قناة تيليغرام، مدته 2:34",how:null,
+ ex:{title:"طبّقي GROW على جلسة",hint:"اختاري جلسة حقيقية أو متخيلة وأجيبي بالترتيب.",
+  fields:[["G — الهدف","ما الذي تريد المتدربة تحقيقه من هذه الجلسة؟"],["R — الوضع الحالي","أين هي الآن بالضبط؟ ما الذي جربته وما الذي عطّلها؟"],["O — الخيارات","ما الحلول الممكنة؟ اكتبي 3 على الأقل."],["W — الإرادة","ما الخيار الذي ستختاره، ومتى ستبدأ؟"]]}},
+{id:"swot",n:2,title:"تحليل SWOT",short:"نقاط قوة برنامجك وضعفه وموقعه في السوق",
+ goal:"تحليل نقاط القوة والضعف والفرص والتهديدات للمتدربة أو الفريق أو المشروع. هنا نستعمله لتحديد نقاط قوتك ونقاط ضعفك.",
+ benefit:"يحدد المجالات التي تحتاج تحسينا أو تطويرا، ويساعد في وضع استراتيجيات للتغلب على التحديات.",
+ video:"فيديو «أهم قاعدة في التدريب والكوتشينغ» في قناة تيليغرام، مدته 3:20",
+ how:["اكتبي فكرة المشروع، مثلا الاستشارات أو الدورات. كل برنامج على حدة.","حددي نقاط قوته (على الأقل 3 إلى 5) ونقاط ضعفه.","ما الإيجابيات؟ وما التحديات؟","قارنيه بالسوق: شوفي منافسا أو ما يُطرح في السوق في تخصصك.","في الأخير حلّلي وضعك الحالي، واكتبي رأس مالك للمشروع."],
+ ex:{title:"SWOT لبرنامجك",hint:"التمرين يُكتب ثم نناقشه معا في اللقاء.",
+  fields:[["فكرة المشروع","استشارات أم دورة؟ اكتبي برنامجا واحدا."],["نقاط القوة (3 إلى 5)",""],["نقاط الضعف",""],["الإيجابيات",""],["التحديات",""],["المقارنة بالسوق","من يقدّم شيئا قريبا؟ بماذا تختلفين؟"],["تحليل وضعك الحالي",""],["رأس مال المشروع",""]]}},
+{id:"questions",n:3,title:"الأسئلة المحورية",short:"أسئلة تفتح التفكير العميق، ومصفوفة الأولويات",
+ goal:"أسئلة تحفّز المتدربة على التفكير العميق وتفتح آفاقا جديدة للفهم والتحليل.",
+ benefit:"تدفع المتدربات لاستكشاف أفكارهن والوصول إلى الحلول بأنفسهن.",
+ video:"فيديو «تقنية إعداد الجلسة» في قناة تيليغرام، مدته 4:21",
+ how:["ابدئي بمعلومات عن المتدربة: الاسم، السن، المهنة، الحالة، ولماذا تريد البرنامج أو الاستشارة.","استعملي مصفوفة تحديد الأولويات: تصنيف المهام حسب أهميتها وضرورتها لتنظيم الوقت.","اسألي «ما أهم مهمة اليوم؟»، العميلة وأنتِ أيضا.","حلّلي عقلية المتدربة وافهمي احتياجاتها.","اعتمدي أسئلة وسط الجمل لتوقيف الثرثرة والتركيز على الحلول."],
+ ex:{title:"جهّزي أسئلة جلستك",hint:"اكتبي ما تحتاجين معرفته قبل أن تبدأ الجلسة.",
+  fields:[["معلومات المتدربة","الاسم، السن، المهنة، الحالة، سبب طلب البرنامج."],["5 أسئلة محورية لجلستك",""],["أهم مهمة عندي اليوم",""]],
+  quad:[["مهم وضروري",""],["مهم وغير ضروري الآن",""],["ضروري وأقل أهمية",""],["لا مهم ولا ضروري",""]]}},
+{id:"visualization",n:4,title:"التصور الذهني",short:"رؤية النجاح قبل تحقيقه",
+ goal:"مساعدة المتدربات على تصور أهدافهن وتحقيقها. هو من أهم الأدوات لصنع محتوى تعليمي فعال يصل إلى الفئة المستهدفة.",
+ benefit:"يعزز الثقة بالنفس ويحفّز المتدربات على تحقيق أهدافهن من خلال تصور النجاح.",
+ video:"فيديو الشرح في قناة تيليغرام، مدته 1:59",how:null,
+ ex:{title:"تصوري هدفك وقد تحقق",hint:"أغمضي عينيك دقيقتين ثم اكتبي ما رأيتِه.",
+  fields:[["الهدف الذي أتصوره",""],["ماذا أرى؟",""],["ماذا أسمع؟",""],["بماذا أشعر؟",""],["أول خطوة أعملها هذا الأسبوع",""]]}},
+{id:"whys",n:5,title:"نموذج 5 Whys",short:"الوصول لجذر المشكلة وبناء محتوى يجذب العميلة",
+ goal:"البحث عن الأسباب الجذرية للمشاكل بطرح «لماذا» عدة مرات.",
+ benefit:"يكشف جذور التحديات عند المتدربة ويعطي حلولا مستدامة. وهو أهم قاعدة في الاستشارات لربح الوقت. وبه تصيغين المعلومة بعناوين تسويقية جذابة للعميلة.",
+ video:null,
+ how:["طبّقي قاعدة الأسئلة الخمسة (5Ws): من؟ ماذا؟ متى؟ أين؟ لماذا؟","استعمليها في جلستك لتحديد جذر المشكلة.","استعمليها في محتواك لتكتبي عناوين تلمس العميلة."],
+ ex:{title:"طبّقي الأسئلة الخمسة",hint:"مثال لجلستك، ثم أسئلة لمحتواك التسويقي.",
+  fields:[["مثال لجلستك: المشكلة",""],["من؟",""],["ماذا؟",""],["متى؟",""],["أين؟",""],["لماذا؟",""],["5 أسئلة لمحتواي التسويقي",""],["سيناريو فيديو من أحد الأسئلة",""]]}},
+{id:"scenarios",n:6,title:"السيناريوهات",short:"فيديو فيه المشكلة ونصف الحل فقط",
+ goal:"تقديم مواقف افتراضية تحاكي الواقع لمساعدة المتدربة على اتخاذ قرارات في بيئات متنوعة. نبدأ بها إعداد المحتوى التعليمي للبرنامج، استشارات كان أو دورة.",
+ benefit:"تعزز التفكير النقدي وتطور مهارات حل المشكلات.",
+ video:"فيديوان في قناة تيليغرام، مدتهما 4:19 و5:37",
+ how:["اعملي فيديو فيه المشكلة ونصف الحل فقط. ركزي: نصف الحل هذا هو الخيبة التسويقية.","فكري مكان العميلة.","حطي سيناريو لاستشارة مثلا وتوقعي الردود.","اكتبي السيناريو كاملا.","ثم جهزي 3 سيناريوهات لفيديوهات حول الموضوع."],
+ ex:{title:"اكتبي 3 سيناريوهات",hint:"لكل سيناريو: المشكلة، ونصف الحل فقط.",
+  fields:[["السيناريو 1: المشكلة",""],["السيناريو 1: نصف الحل",""],["السيناريو 2: المشكلة",""],["السيناريو 2: نصف الحل",""],["السيناريو 3: المشكلة",""],["السيناريو 3: نصف الحل",""]]}}
+];
+
+const KEY="content_follow_v1";
+let S={done:{},ans:{},who:{}};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function renderHome(){
+  $("lectures").innerHTML=LECTURES.map(l=>{
+    const open=OPEN.includes(l.n);
+    return `<li>${open?`<button class="card" data-l="${l.n}">`:`<div class="card locked" aria-disabled="true">`}
+      <span class="no">${open?l.n:"🔒"}</span>
+      <span><h3>${l.n===1?"المحاضرة 1: "+l.title:l.title}</h3><p class="when">${l.when}</p>
+      <p>${open?"مفتوحة الآن. ادخلي للتمارين.":"مقفلة حتى يحين موعدها."}</p></span>
+    ${open?"</button>":"</div>"}</li>`}).join("");
+  document.querySelectorAll("button.card[data-l]").forEach(b=>b.onclick=()=>{location.hash="l"+b.dataset.l});
+}
+function renderLec1(){
+  const c=TOOLS.filter(t=>S.done[t.id]).length;
+  $("barFill").style.width=(c/6*100)+"%";$("barTxt").textContent=c+" / 6";
+  $("toolList").innerHTML=TOOLS.map(t=>`<li><button class="card ${S.done[t.id]?"done":""}" data-t="${t.id}"><span class="no">${t.n}</span><span><h3>${t.title}</h3><p>${t.short}</p>${S.done[t.id]?'<span class="state ok">تم الإرسال</span>':""}</span></button></li>`).join("");
+  document.querySelectorAll("button.card[data-t]").forEach(b=>b.onclick=()=>{location.hash="t-"+b.dataset.t});
+}
+function fieldHtml(tid,i,lab,ph,kind){
+  const k=tid+":"+kind+i;
+  return `<label class="f" for="${k}">${esc(lab)}</label><textarea id="${k}" data-k="${k}" required placeholder="${esc(ph||"")}">${esc(S.ans[k]||"")}</textarea><div class="err" id="e-${k}"></div>`;
+}
+function renderTool(t){
+  const idx=TOOLS.indexOf(t),prev=TOOLS[idx-1],next=TOOLS[idx+1];
+  const how=t.how?`<div class="box"><h3>الطريقة</h3><ol>${t.how.map(x=>`<li>${x}</li>`).join("")}</ol></div>`:"";
+  const vid=t.video?`<p class="vid">▶ ${t.video}</p>`:"";
+  const quad=t.ex.quad?`<div class="quad">${t.ex.quad.map((q,i)=>fieldHtml(t.id,i,q[0],q[1],"q")).join("")}</div>`:"";
+  $("toolView").innerHTML=`
+   <button class="back" id="back">← أدوات المحاضرة 1</button>
+   <h2 style="font-size:30px;color:var(--plum)">${t.n}. ${t.title}</h2>
+   <p class="hint" style="margin-bottom:14px">${t.short}</p>
+   <div class="box"><h3>الهدف</h3><p>${t.goal}</p></div>
+   <div class="box"><h3>الفائدة</h3><p>${t.benefit}</p></div>
+   ${how}${vid}
+   <form class="ex" id="form" novalidate>
+     <h3>${t.ex.title}</h3><p class="hint">${t.ex.hint} كل الحقول مطلوبة.</p>
+     <div class="who">
+       <div><label class="f" for="w-name">الاسم الكامل</label><input class="in" id="w-name" name="name" autocomplete="name" required value="${esc(S.who.name||"")}"><div class="err" id="e-w-name"></div></div>
+       <div><label class="f" for="w-phone">الهاتف / واتساب</label><input class="in ltr" id="w-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" required value="${esc(S.who.phone||"")}"><div class="err" id="e-w-phone"></div></div>
+       <div><label class="f" for="w-email">البريد الإلكتروني</label><input class="in ltr" id="w-email" name="email" type="email" autocomplete="email" dir="ltr" required value="${esc(S.who.email||"")}"><div class="err" id="e-w-email"></div></div>
+     </div>
+     ${t.ex.fields.map((f,i)=>fieldHtml(t.id,i,f[0],f[1],"f")).join("")}
+     ${quad}
+     <div class="row"><button class="btn" id="send" type="submit">${S.done[t.id]?"إعادة إرسال الإجابات":"إرسال إجاباتي"}</button><span class="msg" id="msg">تُحفظ إجاباتك تلقائيا في هذا الجهاز</span></div>
+   </form>
+   <div class="nav">
+     ${prev?`<button class="btn alt" data-go="t-${prev.id}">← ${prev.title}</button>`:"<span></span>"}
+     ${next?`<button class="btn alt" data-go="t-${next.id}">${next.title} →</button>`:"<span></span>"}
+   </div>`;
+  $("back").onclick=()=>{location.hash="l1"};
+  document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{location.hash=b.dataset.go});
+  document.querySelectorAll("textarea").forEach(a=>a.oninput=()=>{S.ans[a.dataset.k]=a.value;save()});
+  [["w-name","name"],["w-phone","phone"],["w-email","email"]].forEach(([id,k])=>{$(id).oninput=()=>{S.who[k]=$(id).value;save()}});
+  $("form").onsubmit=e=>{e.preventDefault();submit(t)};
+}
+
+function setErr(id,m){const el=$("e-"+id),inp=$(id);if(el)el.textContent=m||"";if(inp)inp.classList.toggle("bad",!!m);return !m}
+function submit(t){
+  let ok=true,first=null;
+  const note=(id,m)=>{const g=setErr(id,m);if(!g&&!first)first=id;ok=ok&&g};
+  const nm=$("w-name").value.trim(),ph=$("w-phone").value.trim(),em=$("w-email").value.trim();
+  note("w-name",nm.length>=2?"":"يرجى كتابة الاسم الكامل");
+  note("w-phone",/^[+()\d\s-]{8,25}$/.test(ph)&&(ph.match(/\d/g)||[]).length>=8?"":"يرجى كتابة رقم هاتف صحيح");
+  note("w-email",/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)?"":"يرجى كتابة بريد إلكتروني صحيح");
+  const rows=[];
+  t.ex.fields.forEach((f,i)=>{const k=t.id+":f"+i,v=($(k).value||"").trim();note(k,v?"":"يرجى الإجابة على هذا الحقل");rows.push(f[0]+": "+v)});
+  (t.ex.quad||[]).forEach((q,i)=>{const k=t.id+":q"+i,v=($(k).value||"").trim();note(k,v?"":"يرجى الإجابة على هذا الحقل");rows.push(q[0]+": "+v)});
+  if(!ok){$("msg").className="msg bad";$("msg").textContent="يرجى تعبئة كل الحقول المطلوبة";if(first)$(first).focus();return}
+  const payload={name:nm,phone:ph,email:em,lecture:"المحاضرة 1",tool:t.title,answers:rows.join("\n\n")};
+  $("send").disabled=true;$("msg").className="msg";$("msg").textContent="جاري الإرسال...";
+  fetch(HOOK,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)})
+   .then(()=>{S.done[t.id]=true;save();$("msg").className="msg ok";$("msg").textContent="تم إرسال إجاباتك. شكرا لك.";$("send").textContent="إعادة إرسال الإجابات"})
+   .catch(()=>{$("msg").className="msg bad";$("msg").textContent="تعذّر الإرسال. تأكدي من الإنترنت وأعيدي المحاولة. إجاباتك محفوظة."})
+   .finally(()=>{$("send").disabled=false});
+}
+
+function route(){
+  const h=location.hash.slice(1);
+  ["home","lec1","toolView"].forEach(i=>$(i).classList.add("hidden"));
+  const t=h.startsWith("t-")?TOOLS.find(x=>x.id===h.slice(2)):null;
+  if(t&&OPEN.includes(1)){$("toolView").classList.remove("hidden");renderTool(t)}
+  else if(h==="l1"&&OPEN.includes(1)){$("lec1").classList.remove("hidden");renderLec1()}
+  else{$("home").classList.remove("hidden");renderHome()}
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",route);
+route();
+</script>
+</body>
+</html>
