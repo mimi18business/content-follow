@@ -60,6 +60,9 @@ button.card:hover{border-color:var(--plum)}
 .box h3{margin:0 0 4px;font-size:16px;color:var(--gold)}
 .box ol{margin:0;padding-inline-start:22px}
 .box li{margin:4px 0}
+.au{display:flex;flex-direction:column;gap:6px;padding:10px 0;border-top:1px solid var(--line)}
+.au b{font-weight:700}.au button{align-self:flex-start;background:var(--gold);color:#2a1020;border:0;border-radius:999px;padding:8px 18px;font:inherit;font-weight:700;cursor:pointer}
+.au audio{width:100%}.au .st{color:var(--muted);font-size:14px}
 .vid{color:var(--muted);font-size:15px;margin:0 0 12px}
 .ex{border:2px solid var(--plum);border-radius:18px;padding:18px;margin:20px 0;background:var(--surface)}
 .ex h3{font-size:22px;color:var(--plum)}
@@ -125,6 +128,7 @@ footer{margin-top:28px;color:var(--muted);font-size:14px;text-align:center}
     <p class="lead">ست أدوات تبنين بها جلساتك وبرنامجك ومحتواك. المهم عندك أساسيات التدريب وفهم توظيفها في محتوى برنامجك. كل أداة فيها شرح وتمرين.</p>
   </header>
   <div class="prog" aria-label="تقدمك"><div class="bar"><i id="barFill"></i></div><b id="barTxt">0 / 6</b></div>
+  <div class="box" id="audioBox"><h3>صوتيات المحاضرة</h3><p class="vid">اضغطي «تشغيل» وانتظري قليلاً حتى يُحمَّل الصوت.</p><div id="audioList"></div></div>
   <ul class="list" id="toolList"></ul>
   <p class="msg" style="margin-top:20px;text-align:center">المحتوى مسؤوليتك، والنجاح مسؤوليتك. اجتهدي واعملي لتحققي أهدافك.</p>
 </section>
@@ -204,7 +208,28 @@ function renderHome(){
     ${open?"</button>":"</div>"}</li>`}).join("");
   document.querySelectorAll("button.card[data-l]").forEach(b=>b.onclick=()=>{location.hash="l"+b.dataset.l});
 }
+const AUDIOS=[
+ {f:"v_2m34_grow.ogg",t:"صوتية 1",d:"2:34"},
+ {f:"v_1m59_a.ogg",t:"صوتية 2",d:"1:59"},
+ {f:"v_3m20_rule.ogg",t:"أهم قاعدة في التدريب والكوتشينغ",d:"3:20"},
+ {f:"v_4m21_session.ogg",t:"تقنية إعداد الجلسة",d:"4:21"}];
+function renderAudio(){
+  const box=$("audioList");if(!box||box.dataset.r)return;box.dataset.r=1;
+  box.innerHTML=AUDIOS.map((a,i)=>`<div class="au"><b>${a.t} <span class="st">(${a.d})</span></b><button type="button" data-i="${i}">▶ تشغيل</button><span class="st" id="as${i}"></span></div>`).join("");
+  box.querySelectorAll("button").forEach(b=>b.onclick=async()=>{
+    const i=b.dataset.i,a=AUDIOS[i],st=$("as"+i);
+    b.disabled=true;st.textContent="جاري التحميل...";
+    try{
+      const t=await (await fetch(HOOK+"?a="+encodeURIComponent(a.f))).text();
+      if(t==="nf"||t.length<100)throw 0;
+      const bin=atob(t),u=new Uint8Array(bin.length);for(let k=0;k<bin.length;k++)u[k]=bin.charCodeAt(k);
+      const el=document.createElement("audio");el.controls=true;el.src=URL.createObjectURL(new Blob([u],{type:"audio/ogg"}));
+      b.replaceWith(el);st.textContent="";el.play().catch(()=>{});
+    }catch(e){st.textContent="تعذّر التحميل، أعيدي المحاولة.";b.disabled=false}
+  });
+}
 function renderLec1(){
+  renderAudio();
   const c=TOOLS.filter(t=>S.done[t.id]).length;
   $("barFill").style.width=(c/6*100)+"%";$("barTxt").textContent=c+" / 6";
   $("toolList").innerHTML=TOOLS.map(t=>`<li><button class="card ${S.done[t.id]?"done":""}" data-t="${t.id}"><span class="no">${t.n}</span><span><h3>${t.title}</h3><p>${t.short}</p>${S.done[t.id]?'<span class="state ok">تم الإرسال</span>':""}</span></button></li>`).join("");
