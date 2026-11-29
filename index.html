@@ -60,6 +60,8 @@ button.card:hover{border-color:var(--plum)}
 .box h3{margin:0 0 4px;font-size:16px;color:var(--gold)}
 .box ol{margin:0;padding-inline-start:22px}
 .box li{margin:4px 0}
+.vwrap{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;margin:8px 0 14px}
+.vwrap video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
 .au{display:flex;flex-direction:column;gap:6px;padding:10px 0;border-top:1px solid var(--line)}
 .au b{font-weight:700}.au button{align-self:flex-start;background:var(--gold);color:#2a1020;border:0;border-radius:999px;padding:8px 18px;font:inherit;font-weight:700;cursor:pointer}
 .au audio{width:100%}.au .st{color:var(--muted);font-size:14px}
@@ -128,7 +130,7 @@ footer{margin-top:28px;color:var(--muted);font-size:14px;text-align:center}
     <p class="lead">ست أدوات تبنين بها جلساتك وبرنامجك ومحتواك. المهم عندك أساسيات التدريب وفهم توظيفها في محتوى برنامجك. كل أداة فيها شرح وتمرين.</p>
   </header>
   <div class="prog" aria-label="تقدمك"><div class="bar"><i id="barFill"></i></div><b id="barTxt">0 / 6</b></div>
-  <div class="box" id="audioBox"><h3>مقدمة المتابعة</h3><p class="vid">اضغطي «تشغيل» وانتظري قليلاً حتى يُحمَّل الصوت.</p><div id="audioList"></div></div>
+  <div class="box" id="audioBox"><h3>مقدمة المتابعة</h3><div class="vwrap"><video controls playsinline preload="metadata" src="intro.mp4"></video></div><p class="vid">اضغطي «تشغيل» وانتظري قليلاً حتى يُحمَّل الصوت.</p><div id="audioList"></div></div>
   <ul class="list" id="toolList"></ul>
   <p class="msg" style="margin-top:20px;text-align:center">المحتوى مسؤوليتك، والنجاح مسؤوليتك. اجتهدي واعملي لتحققي أهدافك.</p>
 </section>
