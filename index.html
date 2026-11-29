@@ -102,7 +102,7 @@ footer{margin-top:28px;color:var(--muted);font-size:14px;text-align:center}
     <h1>متابعة برنامج الكوتشينغ وصناعة المحتوى</h1>
     <p class="lead">هنا تطبّقين بعد كل محاضرة ما تعلمتِه. تقرأين الشرح، وتكتبين إجابتك في التمرين، وترسلينها لنا لنتابع معك.</p>
   </header>
-  <div class="sec-head"><h2>المحاضرات</h2><p>6 محاضرات، الاثنين والأربعاء الساعة 10:00 صباحا. تُفتح كل محاضرة عندما يحين وقتها.</p></div>
+  <div class="sec-head"><h2>المحاضرات</h2><p>6 محاضرات. تُفتح كل محاضرة عندما يحين وقتها.</p></div>
   <ul class="list" id="lectures"></ul>
 
   <section class="coach" aria-labelledby="coachH">
@@ -133,12 +133,12 @@ footer{margin-top:28px;color:var(--muted);font-size:14px;text-align:center}
 const HOOK="https://script.google.com/macros/s/AKfycbwdeSBKW452cr3hn_cD7sR6ChkyKFhZPNu5gJNcpJtMgI0FYXRC_QcSRXjT72zPo0X3/exec";
 const OPEN=[1];
 const LECTURES=[
- {n:1,title:"أدوات الكوتشينغ",when:"الاثنين 7 ديسمبر 2026 · 10:00"},
- {n:2,title:"المحاضرة 2",when:"الأربعاء 9 ديسمبر 2026 · 10:00"},
- {n:3,title:"المحاضرة 3",when:"الاثنين 14 ديسمبر 2026 · 10:00"},
- {n:4,title:"المحاضرة 4",when:"الأربعاء 16 ديسمبر 2026 · 10:00"},
- {n:5,title:"المحاضرة 5",when:"الاثنين 4 جانفي 2027 · 10:00"},
- {n:6,title:"المحاضرة 6",when:"الأربعاء 6 جانفي 2027 · 10:00"}
+ {n:1,title:"أدوات الكوتشينغ"},
+ {n:2,title:"المحاضرة 2"},
+ {n:3,title:"المحاضرة 3"},
+ {n:4,title:"المحاضرة 4"},
+ {n:5,title:"المحاضرة 5"},
+ {n:6,title:"المحاضرة 6"}
 ];
 const TOOLS=[
 {id:"grow",n:1,title:"نموذج GROW",short:"هيكلة الجلسة التدريبية في أربع خطوات",
@@ -196,8 +196,7 @@ function renderHome(){
     const open=OPEN.includes(l.n);
     return `<li>${open?`<button class="card" data-l="${l.n}">`:`<div class="card locked" aria-disabled="true">`}
       <span class="no">${open?l.n:"🔒"}</span>
-      <span><h3>${l.n===1?"المحاضرة 1: "+l.title:l.title}</h3><p class="when">${l.when}</p>
-      <p>${open?"مفتوحة الآن. ادخلي للتمارين.":"مقفلة حتى يحين موعدها."}</p></span>
+      <span><h3>${l.n===1?"المحاضرة 1: "+l.title:l.title}</h3><p>${open?"مفتوحة الآن. ادخلي للتمارين.":"مقفلة حتى يحين موعدها."}</p></span>
     ${open?"</button>":"</div>"}</li>`}).join("");
   document.querySelectorAll("button.card[data-l]").forEach(b=>b.onclick=()=>{location.hash="l"+b.dataset.l});
 }
